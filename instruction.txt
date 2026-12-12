@@ -1,0 +1,160 @@
+Vytvoř prototyp webové aplikace dle následujících požadavků.
+
+
+a nezapomeň na webove rozhraní pro zákazníka, aby kazda role mela svuj pristup ke svemu rozhrani webu
+
+
+1. Základní popis
+Název procesu
+Řízení a realizace firemní gastro akce
+Cíl procesu
+Úspěšná realizace zakázky pro firemního klienta v požadovaném termínu a kvalitě, zajištěná včasným nákupem a naskladněním surovin bez plýtvání a se zajištěním požadované ziskové marže.
+Popis
+Proces probíhá v prostředí středně velké restaurace. Zahrnuje horizontální tok od prvotního kontaktu a plánování kapacit přes nákupní logistiku a přípravu pokrmů až po samotný servis a finanční vypořádání zakázky.
+2. Katalog funkčních a nefunkčních požadavků
+2.1 Funkční požadavky
+ID	Požadavek	Zdroj	Vazba na TO-BE	Vazba na UC	Priorita
+FR-01	Systém umožní klientovi vybrat volný termín a menu	Zákazník / Klientský portál (Ú4 – Příčina 1)	Klient: Vybrat volný termín v systému / Vybrat menu v systému	UC01	Must have
+FR-02	Systém automaticky zaeviduje poptávku	TO-BE model (automatizace zápisu)	Informační systém: Automaticky zaevidovat poptávku	UC01	Must have
+FR-03	Systém vyhodnotí kategorii akce	Analýza Ú4 (DMN pravidla triáže)	Informační systém: Vyhodnotit kategorii akce	UC01	Must have
+FR-04	Systém automaticky vygeneruje cenovou nabídku u standardních akcí a odešle ji klientovi	Manažer / Ú4 (odstranění úzkého hrdla)	Informační systém: Automaticky vygenerovat cenovou nabídku / Odeslat cenovou nabídku	UC01	Must have
+FR-05	Systém umožní manažerovi ručně zpracovat cenovou nabídku u nestandardních akcí	Manažer / Provozní (VIP a složité akce)	Manažer / Provozní: Zpracovat individuální cenovou nabídku	UC01	Should have
+FR-06	Systém vystaví zálohovou fakturu, eviduje její uhrazení a automaticky stornuje zakázku při uplynutí lhůty	Účetní proces / TO-BE model (časovače)	Informační systém: Vystavit zálohovou fakturu / Zaevidovat uhrazenou zálohu / Časovače (48 h, 3 dny)	UC01, UC02	Must have
+FR-07	Systém automaticky přepočítá receptury, ověří dostupnost surovin na skladě a při jejich nedostatku vygeneruje návrh objednávky surovin	Šéfkuchař a Skladník (Ú4 – Příčina 2)	Informační systém: Automaticky přepočítat receptury / Ověřit suroviny na skladě / Vygenerovat návrh objednávky surovin	UC02	Must have
+FR-08	Systém automaticky odepíše suroviny ze skladu a odečte uhrazenou zálohu při přípravě vyúčtování	Skladové a účetní hospodářství (Ú4 – Příčina 2)	Informační systém: Automaticky odepsat suroviny ze skladu / Automaticky odečíst zálohu	UC03	Should have
+FR-09	Systém vystaví a odešle finální fakturu, automaticky spáruje online/bezhotovostní platbu nebo umožní manažerovi zaevidovat platbu v hotovosti a odešle klientovi potvrzení o přijetí platby	Manažer / Účetnictví (TO-BE model)	Informační systém: Vystavit finální fakturu / Automaticky spárovat platbu / Odeslat potvrzení o přijetí platby; Manažer / Provozní: Zaevidovat platbu do systému	UC03	Must have
+FR-10	Systém po potvrzení platby paralelně provede skladovou a účetní uzávěrku a zároveň odešle klientovi žádost o zpětnou vazbu	Vedení restaurace / Marketing (Ú4 – paralelizace)	Informační systém: Odeslat žádost o zpětnou vazbu / Provést automatickou účetní a skladovou uzávěrku	UC03	Could have
+
+
+
+
+
+2.2 Nefunkční požadavky
+JAK systém funguje (výkon, bezpečnost, dostupnost, spolehlivost a integrita dat):
+ID	Kategorie	Požadavek	Zdroj	Vazba na TO-BE	Priorita
+NFR-01	Výkon a odezva	Kontrola volných termínů, katalogu menu, automatická evidence poptávky a vygenerování standardní cenové nabídky musí proběhnout do 3 sekund od odeslání poptávky klientem.	Analýza Ú4 (zkrácení čekací doby)	IS: Automaticky zaevidovat poptávku, Automaticky vygenerovat cenovou nabídku	Must have
+NFR-02	Dostupnost	Klientské rozhraní pro výběr termínu, menu, akceptaci nabídky a vyplnění dotazníku zpětné vazby musí být dostupné v režimu 24/7 s minimální dostupností 99,5 %.	Zákazník / Klientský portál (samoobsluha)	Klient: všechny klientské úlohy v portálu	Should have
+NFR-03	Spolehlivost časovačů	Plánovač úloh musí s přesností na 1 minutu vyhodnocovat časové události (48 hodin na potvrzení nabídky, 3 dny na uhrazení zálohové faktury, 4 dny na dodání surovin a 3 dny na vyplnění zpětné vazby).	TO-BE model (Timer Events)	Všechny časové události v dráze IS a Skladník	Must have
+NFR-04	Bezpečnost a řízení přístupu	Přenos dat mezi klientem a systémem musí být šifrován (HTTPS/TLS) v souladu s GDPR. Přístup k interním úkolům musí být striktně oddělen podle rolí (Manažer / Provozní, Skladník, Šéfkuchař, Číšník).	Legislativa, TO-BE dráhy	Všechny dráhy v TO-BE modelu	Must have
+NFR-05	Integrita a správnost dat	Automatický odpis surovin ze skladu, odečet zálohy, párování plateb i provedení skladové a účetní uzávěrky musí probíhat transakčně (ACID) bez možnosti vzniku rozporů v datech.	Účetnictví a sklad (Ú4 – snížení chybovosti)	IS: Automaticky odepsat suroviny, Odečíst zálohu, Účetní a skladová uzávěrka	Must have
+3. Use Case
+3.1. UC01: Automatická evidence a nacenění poptávky
+Aktér: Informační systém, Manažer / Provozní, Klient
+Vazba na User Tasky v TO-BE: Vybrat volný termín v systému, Vybrat menu v systému, Zpracovat individuální cenovou nabídku
+Vazba na požadavky: FR-01, FR-02, FR-03, FR-04, FR-05, NFR-01, NFR-02, NFR-03
+Vstupní podmínka: Klient si v systému vybral volný termín a menu a odeslal poptávku.
+Hlavní scénář:
+1. Informační systém přijme odeslanou poptávku a zaeviduje ji do databáze.
+2. Systém vyhodnotí kategorii akce (ověřuje, zda jde o standardní akci).
+3. U standardní akce systém automaticky vygeneruje cenovou nabídku.
+4. Systém odešle cenovou nabídku klientovi.
+5. Systém spustí 48hodinový časovač pro čekání na odpověď klienta.
+Alternativy:
+- Nestandardní akce: Pokud systém vyhodnotí, že se nejedná o standardní akci, předá úkol Manažerovi / Provoznímu, který zpracuje individuální cenovou nabídku; poté systém nabídku odešle klientovi.
+- Klient nabídku odmítne nebo nereaguje: Pokud klient odešle odmítnutí nabídky nebo neodešle potvrzení do 48 hodin, systém proces ukončí (zakázka zrušena).
+Akceptační kritérium: Poptávka je uložena v databázi, standardní cenová nabídka s přesně vypočtenou cenou (počet osob × jednotková cena menu) je automaticky vygenerována v PDF a odeslána klientovi do 3 sekund od odeslání poptávky; u nestandardní akce je úkol přiřazen do fronty Manažera.
+3.2. UC02: Zálohová platba a příprava surovin na skladě
+Aktér: Informační systém, Skladník, Klient
+Vazba na User Tasky v TO-BE: Potvrdit objednávku, Zaplatit zálohovou fakturu, Objednat suroviny, Převzít příjemku
+Vazba na požadavky: FR-06, FR-07, NFR-03, NFR-04
+Vstupní podmínka: Klient potvrdil cenovou nabídku ve lhůtě 48 hodin.
+Hlavní scénář:
+1. Informační systém přijme potvrzení nabídky a vystaví zálohovou fakturu.
+2. Systém odešle zálohovou fakturu klientovi a spustí 3denní lhůtu pro úhradu.
+3. Po přijetí platby od klienta systém zaeviduje uhrazenou zálohu.
+4. Systém automaticky přepočítá receptury a ověří dostupnost surovin na skladě.
+5. Pokud jsou všechny suroviny skladem, proces pokračuje přímo k realizaci akce týmem.
+
+
+Alternativy:
+- Neuhrazená záloha: Pokud klient neuhradí zálohovou fakturu do 3 dnů, systém objednávku automaticky stornuje.
+- Nedostatek surovin na skladě: Systém vygeneruje návrh objednávky surovin a předá jej Skladníkovi. Skladník odešle objednávku dodavateli, vyčká na dodání (4 dny), převezme příjemku a zaeviduje dodání surovin do systému.
+Akceptační kritérium: Po spárování úhrady zálohy systém přesně rozpadne menu na suroviny podle norem porcí, porovná je se skladovou zásobou a při nedostatku jakékoli položky vytvoří záznam v entitě ObjednavkaSurovin se seznamem chybějících surovin a notifikuje Skladníka.
+3.3. UC03: Finální vyúčtování a zpětná vazba po akci
+Aktér: Informační systém, Manažer / Provozní, Klient
+Vazba na User Tasky v TO-BE: Uhradit finální částku, Přijmout hotovost, Zaevidovat platbu do systému, Vyplnit zpětnou vazbu
+Vazba na požadavky: FR-08, FR-09, FR-10, NFR-03, NFR-04, NFR-05
+Vstupní podmínka: Akce byla zrealizována a úklid prostor byl dokončen.
+Hlavní scénář:
+1. Informační systém automaticky odepíše suroviny ze skladu a odečte uhrazenou zálohu.
+2. Systém vystaví finální fakturu a odešle ji klientovi.
+3. Klient uhradí finální částku bezhotovostně (převodem / online) a odešle zprávu o zaplacení faktury.
+4. Informační systém přijme informaci o platbě a automaticky ji spáruje.
+5. Systém odešle klientovi potvrzení o přijetí platby.
+6. Systém spustí dvě paralelní větve: provede skladovou a účetní uzávěrku a zároveň odešle klientovi žádost o zpětnou vazbu.
+7. Klient poskytne zpětnou vazbu, systém ji přijme a proces uzavře.
+Alternativy:
+- Platba v hotovosti: Pokud klient zvolí platbu hotově, Manažer / Provozní převezme hotovost (Přijmout hotovost) a ručně zadá úhradu přes formulář (Zaevidovat platbu do systému); poté systém odešle potvrzení o přijetí platby a pokračuje dle hlavního scénáře.
+- Klient nevyplní zpětnou vazbu: Pokud odpověď od klienta nedorazí do 3 dnů, časovač větev zpětné vazby ukončí (Bez zpětné vazby), zatímco skladová a účetní uzávěrka proběhne standardně.
+Akceptační kritérium: Systém transakčně odepíše spotřebované suroviny ze skladu, správně odečte zálohu na finální faktuře (rozdíl = celková cena − záloha), umožní automatické spárování bankovní platby i ruční zaevidování hotovosti manažerem a po úhradě uzavře účetní i skladovou evidenci zakázky.
+
+4. Datové entity
+Přehled datových entit a jejich atributů:
+Klient
+id_klienta (PK)
+jmeno_prijmeni / nazev_firmy
+ico / dic
+email
+telefon
+fakturacni_adresa
+Zakazka
+id_zakazky (PK)
+id_klienta (FK)
+termin_akce
+je_standardni
+pocet_osob
+misto_konani
+stav_zakazky
+PolozkaMenu
+id_polozky_menu (PK)
+nazev
+jednotkova_cena
+receptura_suroviny
+CenovaNabidka
+id_nabidky (PK)
+id_zakazky (FK)
+typ_zpracovani
+celkova_cena
+cas_odeslani
+stav_nabidky
+Surovina
+id_suroviny (PK)
+nazev_suroviny
+mnozstvi_skladem
+jednotka
+mnozstvi_prebytku
+
+
+ObjednavkaSurovin
+id_objednavky_surovin (PK)
+id_zakazky (FK)
+seznam_chybejicich_surovin
+dodavatel
+datum_objednani
+cislo_prijemky
+stav
+Doklad
+id_dokladu (PK)
+id_zakazky (FK)
+typ_dokladu
+castka
+zpusob_platby
+stav_platby
+ZpetnaVazba
+id_zpetne_vazby (PK)
+id_zakazky (FK)
+datum_odeslani
+odpovedi_dotazniku
+stav
+
+5. Popis automatických kroků a rozhraní pro Service Tasky
+Specifikace automatizovaných úloh (Service Tasks a Business Rule Tasks) v dráze Informační systém a jejich napojení na interní moduly a externí rozhraní:
+ID	Service Task v TO-BE	Vazba na FR	Popis automatické logiky	Systémové rozhraní / Integrace
+ST-01	Automaticky zaevidovat poptávku	FR-02	Přijme data z webového formuláře klienta, zvaliduje vstupy, založí záznamy v entitách Klient a Zakazka (stav: Nová) a předběžně zablokuje zvolený termín v kalendáři.	Interní REST API napojené na klientský webový portál
+ST-02	Vyhodnotit kategorii akce (Business Rule Task)	FR-03	Vyhodnotí parametry zakázky podle DMN rozhodovací tabulky (počet osob ≤ 50, standardní balíček menu, termín konání ≥ 7 dní od poptávky) a nastaví příznak je_standardni (true/false).	Interní DMN rozhodovací engine informačního systému
+ST-03	Automaticky vygenerovat a odeslat cenovou nabídku	FR-04	Načte jednotkové ceny položek z PolozkaMenu, vynásobí je počtem osob, vygeneruje PDF dokument nabídky, uloží záznam do CenovaNabidka a odešle jej e-mailem klientovi s unikátním odkazem pro potvrzení/odmítnutí.	Interní PDF generátor + SMTP / e-mailová brána 
+ST-04	Vystavit a odeslat zálohovou fakturu / Zaevidovat zálohu	FR-06	Vypočítá výši zálohy (50 % z celkova_cena), vygeneruje doklad v entitě Doklad s unikátním variabilním symbolem (VS) a odešle PDF klientovi. Následně přes bankovní webhook čeká na spárování platby podle VS.	Interní účetní modul + Bankovní API 
+ST-05	Automaticky přepočítat receptury a ověřit suroviny na skladě	FR-07	Rozpadne vybrané PolozkaMenu na jednotlivé Surovina podle norem porcí a počtu osob. Porovná potřebné množství s mnozstvi_skladem. Při nedostatku vytvoří záznam v ObjednavkaSurovin se seznamem chybějících položek a notifikuje Skladníka.	Interní skladový a recepturní modul (transakční DB dotaz a rezervace zásob)
+ST-06	Automaticky odepsat suroviny, odečíst zálohu a vystavit finální fakturu	FR-08, FR-09	Na základě reálně namarkovaných položek z pokladního systému (POS) odepíše suroviny ze skladu (Surovina), odečte uhrazenou zálohu z celkové částky, vystaví finální fakturu (Doklad) a odešle ji klientovi.	Obousměrné napojení na pokladní systém (POS API) + účetní modul + SMTP brána
+ST-07	Automaticky spárovat platbu a provést účetní a skladovou uzávěrku	FR-09, FR-10	Po připsání doplatku na účet (nebo po ručním zadání hotovosti Manažerem) spáruje doklad, odešle potvrzení o úhradě a uzamkne skladové pohyby i účetní doklady zakázky (stav: Uzavřeno). Paralelně odešle odkaz na dotazník (ZpetnaVazba).	Bankovní API + účetní a skladový modul + webový formulář zpětné vazby
+

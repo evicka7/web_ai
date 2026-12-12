@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Gastromate — firemní akce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Gastromate – úvod">
+        <span class="brand-mark">g<span>.</span></span>
+        <span class="brand-name">gastro<span>mate</span></span>
+      </a>
+      <div class="workspace-label">PRACOVNÍ PROSTOR</div>
+      <label class="role-select-wrap">
+        <span class="sr-only">Přepnout roli</span>
+        <select id="roleSelect" aria-label="Přepnout roli"></select>
+        <span class="select-chevron">⌄</span>
+      </label>
+      <div class="nav-caption">PŘEHLED</div>
+      <nav id="mainNav" class="main-nav" aria-label="Hlavní navigace"></nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✳</div>
+          <div><strong>Potřebujete poradit?</strong><span>Náš tým je tu pro vás.</span></div>
+          <button type="button" class="help-arrow" aria-label="Zobrazit pomoc">↗</button>
+        </div>
+        <div class="user-card">
+          <div class="avatar" id="userAvatar">GM</div>
+          <div class="user-meta"><strong id="userName">Gastromate</strong><span id="userRole">Provozní tým</span></div>
+          <button type="button" class="more-button" aria-label="Další možnosti">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button type="button" id="mobileMenu" class="mobile-menu" aria-label="Otevřít navigaci">☰</button>
+        <div class="breadcrumb"><span>Gastromate</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">Přehled</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button notification-button" type="button" aria-label="Oznámení">♧<i id="notificationDot"></i></button>
+          <div class="top-avatar" id="topAvatar">GM</div>
+        </div>
+      </header>
+      <div id="view" class="page-content"></div>
+      <footer class="app-footer"><span>© 2025 Gastromate</span><span><i class="secure-dot"></i> Vaše data jsou v bezpečí</span></footer>
+    </main>
+  </div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+  <script src="script.js"></script>
+</body>
+</html>
